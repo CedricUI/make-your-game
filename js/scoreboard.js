@@ -1,0 +1,67 @@
+// SCORBOARD
+let score = 0;
+let lives = 3;
+let time = 0;
+let bombs = 1;
+
+// On récupère les éléments HTML
+const scoreDisplay = document.getElementById("score");
+const livesDisplay = document.getElementById("lives");
+const bombsDisplay = document.getElementById("bombs");
+const timerDisplay = document.getElementById("timer");
+
+// Fonction pour afficher le score
+function updateScore() {
+    scoreDisplay.textContent = score;
+}
+
+// Fonction pour afficher les vies
+function updateLives() {
+    livesDisplay.textContent = lives;
+}
+
+// Fonction pour ajouter des points
+function addScore(points) {
+    score = score + points;
+    updateScore();
+}
+
+// Fonction pour perdre une vie
+function loseLife() {
+    if (lives > 0) {
+        lives = lives - 1;
+        updateLives();
+    }
+}
+
+// Fonction pour transformer les secondes en format 00:00
+function formatTime(seconds) {
+    let minutes = Math.floor(seconds / 60);
+    let remainingSeconds = seconds % 60;
+
+    if (minutes < 10) {
+        minutes = "0" + minutes;
+    }
+
+    if (remainingSeconds < 10) {
+        remainingSeconds = "0" + remainingSeconds;
+    }
+
+    return minutes + ":" + remainingSeconds;
+}
+
+// Fonction pour afficher le timer
+function updateTimer() {
+    timerDisplay.textContent = formatTime(time);
+}
+
+// Le timer augmente toutes les secondes
+setInterval(function () {
+    time = time + 1;
+    updateTimer();
+}, 1000);
+
+// Affichage de départ
+updateScore();
+updateLives();
+updateTimer();

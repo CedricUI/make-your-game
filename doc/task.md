@@ -19,9 +19,9 @@
 
 👤 Personne Sebastien — UI & Structure
 
-    [ ] Structure HTML minimale
+    [x] Structure HTML minimale
 
-    [ ] Scoreboard statique
+    [x] Scoreboard statique
 
 💣 2. Gameplay principal (Semaine 2)
 👤 Personne Anthony
@@ -42,11 +42,11 @@
 
 👤 Personne Sebastien
 
-    [ ] Affichage dynamique du score
+    [x] Affichage dynamique du score
 
-    [ ] Affichage dynamique des vies
+    [x] Affichage dynamique des vies
 
-    [ ] Affichage du timer
+    [x] Affichage du timer
 
 👾 3. Ennemis & IA (Semaine 3)
 👤 Personne Anthony

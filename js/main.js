@@ -1,0 +1,11 @@
+const gameBoard = document.getElementById("game-board");
+
+const rows = 13;
+const cols = 13;
+
+for (let i = 0; i < rows * cols; i++) {
+    const cell = document.createElement("div");
+    cell.classList.add("cell");
+    gameBoard.appendChild(cell);
+}
+
