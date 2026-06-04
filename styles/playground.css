@@ -1,0 +1,7 @@
+#playground {
+    width: 410px;
+    height: 410px;
+    position: relative;
+    border: 10px ridge;
+    margin: auto;
+}

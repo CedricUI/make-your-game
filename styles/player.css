@@ -1,0 +1,11 @@
+#player{
+    display: block;
+    width: 20px;
+    height: 20px;
+    transform: translate(0, 0);
+    opacity: .5;
+}
+#player:focus{
+    opacity: 1;
+    outline: none   ;
+}
