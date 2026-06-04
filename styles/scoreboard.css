@@ -51,19 +51,19 @@
 }
 
 .scoreboard div:nth-child(1)::before {
-    background-image: url("../images/score.png");
+    background-image: url("../assets/tools/score.png");
 }
 
 .scoreboard div:nth-child(2)::before {
-    background-image: url("../images/heart.png");
+    background-image: url("../assets/tools/heart.png");
 }
 
 .scoreboard div:nth-child(3)::before {
-    background-image: url("../images/bomb.png");
+    background-image: url("../assets/tools/bomb.png");
 }
 
 .scoreboard div:nth-child(4)::before {
-    background-image: url("../images/clock.png");
+    background-image: url("../assets/tools/clock.png");
 }
 
 .scoreboard span {

@@ -7,11 +7,10 @@ body {
     font-family: Arial, sans-serif;
     background: #222;
     color: white;
-    background-image: url("/images/font-bomberman.png");
+    background-image: url("assets/background/font-bomberman.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-
 }
 
 .game-container {
@@ -23,7 +22,6 @@ body {
 h1 {
     margin-bottom: 20px;
 }
-
 
 
 .game-board {

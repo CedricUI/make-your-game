@@ -4,7 +4,7 @@ let lives = 3;
 let time = 0;
 let bombs = 1;
 
-// On récupère les éléments HTML
+// On recupere les elements HTML
 const scoreDisplay = document.getElementById("score");
 const livesDisplay = document.getElementById("lives");
 const bombsDisplay = document.getElementById("bombs");
@@ -53,6 +53,7 @@ function formatTime(seconds) {
 // Fonction pour afficher le timer
 function updateTimer() {
     timerDisplay.textContent = formatTime(time);
+    bombsDisplay.textContent = bombs;
 }
 
 // Le timer augmente toutes les secondes
@@ -61,7 +62,7 @@ setInterval(function () {
     updateTimer();
 }, 1000);
 
-// Affichage de départ
+// Affichage de depart
 updateScore();
 updateLives();
 updateTimer();

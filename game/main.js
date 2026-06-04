@@ -8,4 +8,3 @@ for (let i = 0; i < rows * cols; i++) {
     cell.classList.add("cell");
     gameBoard.appendChild(cell);
 }
-
