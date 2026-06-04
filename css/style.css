@@ -24,15 +24,7 @@ h1 {
     margin-bottom: 20px;
 }
 
-.scoreboard {
-    display: flex;
-    justify-content: space-around;
-    background: #111;
-    border: 2px solid white;
-    padding: 15px;
-    margin-bottom: 20px;
-    font-size: 20px;
-}
+
 
 .game-board {
     width: 650px;
