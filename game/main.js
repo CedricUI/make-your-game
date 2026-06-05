@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const gameBoard = document.getElementById("game-board");
 
 const rows = 13;
@@ -9,10 +8,8 @@ for (let i = 0; i < rows * cols; i++) {
     cell.classList.add("cell");
     gameBoard.appendChild(cell);
 }
-=======
 // Délimitation du terrain de jeu
 
->>>>>>> e9f6d5b (feat(game):ajouter les documents player.js, movement.js)
 const playground = document.getElementById("playground")
 
 const playgroundLimit = {
@@ -62,7 +59,3 @@ function move(e){
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> e9f6d5b (feat(game):ajouter les documents player.js, movement.js)
