@@ -59,3 +59,15 @@ function move(e){
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
 }
+// Création du plateau de jeu
+const gameBoard = document.getElementById("game-board");
+
+const rows = 13;
+const cols = 13;
+
+for (let i = 0; i < rows * cols; i++) {
+    const cell = document.createElement("div");
+    cell.classList.add("cell");
+    gameBoard.appendChild(cell);
+}
+
