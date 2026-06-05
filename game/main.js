@@ -1,3 +1,5 @@
+// Délimitation du terrain de jeu
+
 const playground = document.getElementById("playground")
 
 const playgroundLimit = {
@@ -11,10 +13,8 @@ function playgroundParam(){
     playground.style.width = `${playgroundLimit.right}px`
     playground.style.height = `${playgroundLimit.bottom}px`
 }
-console.log(playgroundParam())
 
-
-
+// Définition du mouvement du personnage
 
 const player = document.getElementById("player")
 
@@ -32,7 +32,7 @@ player.addEventListener("keydown", move)
 function move(e){
     const gap = 10
 
-    if(e.key === 'ArrowRight' && pers.position.x < (playgroundLimit.right - pers.size)){
+    if(e.key === 'ArrowRight' && pers.position.x < (playgroundLimit.right - gap)){
         pers.position.x += gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
@@ -44,8 +44,9 @@ function move(e){
         pers.position.y -= gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
-    if(e.key === 'ArrowDown' && pers.position.y < (playgroundLimit.bottom - pers.size)){
+    if(e.key === 'ArrowDown' && pers.position.y < (playgroundLimit.bottom - gap)){
         pers.position.y += gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
 }
+
