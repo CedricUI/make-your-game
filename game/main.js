@@ -5,14 +5,15 @@ const playground = document.getElementById("playground")
 const playgroundLimit = {
     left : 0,
     top : 0,
-    right : 400,
-    bottom : 400,
+    right : 900,
+    bottom : 900,
 }
 
 function playgroundParam(){
     playground.style.width = `${playgroundLimit.right}px`
     playground.style.height = `${playgroundLimit.bottom}px`
 }
+playgroundParam()
 
 // Définition du mouvement du personnage
 
