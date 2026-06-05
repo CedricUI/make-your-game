@@ -5,10 +5,14 @@ let time = 0;
 let bombs = 1;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // On recupere les elements HTML
 =======
 // On récupère les éléments HTML
 >>>>>>> 9dace2c (feat reabse html/Move)
+=======
+// On recupere les elements HTML
+>>>>>>> f6206ea (feat reabse html/Move)
 const scoreDisplay = document.getElementById("score");
 const livesDisplay = document.getElementById("lives");
 const bombsDisplay = document.getElementById("bombs");
@@ -58,9 +62,13 @@ function formatTime(seconds) {
 function updateTimer() {
     timerDisplay.textContent = formatTime(time);
 <<<<<<< HEAD
+<<<<<<< HEAD
     bombsDisplay.textContent = bombs;
 =======
 >>>>>>> 9dace2c (feat reabse html/Move)
+=======
+    bombsDisplay.textContent = bombs;
+>>>>>>> f6206ea (feat reabse html/Move)
 }
 
 // Le timer augmente toutes les secondes
@@ -70,10 +78,14 @@ setInterval(function () {
 }, 1000);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Affichage de depart
 =======
 // Affichage de départ
 >>>>>>> 9dace2c (feat reabse html/Move)
+=======
+// Affichage de depart
+>>>>>>> f6206ea (feat reabse html/Move)
 updateScore();
 updateLives();
 updateTimer();
