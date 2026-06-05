@@ -33,7 +33,7 @@ player.addEventListener("keydown", move)
 function move(e){
     const gap = 10
 
-    if(e.key === 'ArrowRight' && pers.position.x < (playgroundLimit.right - gap)){
+    if(e.key === 'ArrowRight' && pers.position.x < (playgroundLimit.right - pers.size)){
         pers.position.x += gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
@@ -45,7 +45,7 @@ function move(e){
         pers.position.y -= gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
-    if(e.key === 'ArrowDown' && pers.position.y < (playgroundLimit.bottom - gap)){
+    if(e.key === 'ArrowDown' && pers.position.y < (playgroundLimit.bottom - pers.size)){
         pers.position.y += gap 
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
