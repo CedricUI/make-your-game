@@ -12,4 +12,9 @@ document.addEventListener("keydown", function (event) {
         loseLife();
         console.log("Vie -1");
     }
+    if (event.key === "l") {
+        winLife();
+        console.log("Vie +1");
+    }
+
 });

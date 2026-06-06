@@ -1,72 +1,90 @@
-// SCORBOARD
+// SCOREBOARD
 let score = 0;
 let lives = 3;
 let time = 0;
 let bombs = 1;
+let timerIntervalId = null;
 
-// On recupere les elements HTML
+let displays = null;
 
-const scoreDisplay = document.getElementById("score");
-const livesDisplay = document.getElementById("lives");
-const bombsDisplay = document.getElementById("bombs");
-const timerDisplay = document.getElementById("timer");
-
-// Fonction pour afficher le score
-function updateScore() {
-    scoreDisplay.textContent = score;
+function getDisplays() {
+    return {
+        score: document.getElementById("score"),
+        lives: document.getElementById("lives"),
+        bombs: document.getElementById("bombs"),
+        timer: document.getElementById("timer")
+    };
 }
 
-// Fonction pour afficher les vies
-function updateLives() {
-    livesDisplay.textContent = lives;
+function hasAllDisplays(displayMap) {
+    return Object.values(displayMap).every(Boolean);
 }
 
-// Fonction pour ajouter des points
+// Fonction générique pour mettre à jour un élément
+function updateDisplay(key, value) {
+    if (!displays || !displays[key]) return;
+    displays[key].textContent = value;
+}
+
+// Ajouter des points
 function addScore(points) {
-    score = score + points;
-    updateScore();
+    score += points;
+    updateDisplay("score", score);
 }
 
-// Fonction pour perdre une vie
+// Perdre une vie
 function loseLife() {
     if (lives > 0) {
-        lives = lives - 1;
-        updateLives();
+        lives--;
+        updateDisplay("lives", lives);
     }
 }
 
-// Fonction pour transformer les secondes en format 00:00
+function winLife() {
+    lives++;
+    updateDisplay("lives", lives);
+}
+
+// Transformer les secondes en format 00:00
 function formatTime(seconds) {
-    let minutes = Math.floor(seconds / 60);
-    let remainingSeconds = seconds % 60;
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
 
-    if (minutes < 10) {
-        minutes = "0" + minutes;
-    }
-
-    if (remainingSeconds < 10) {
-        remainingSeconds = "0" + remainingSeconds;
-    }
-
-    return minutes + ":" + remainingSeconds;
+    return String(minutes).padStart(2, "0") + ":" +
+           String(remainingSeconds).padStart(2, "0");
 }
 
-// Fonction pour afficher le timer
-function updateTimer() {
-    timerDisplay.textContent = formatTime(time);
-
-    bombsDisplay.textContent = bombs;
-
+// Mettre à jour tout l'affichage
+function updateScoreboard() {
+    updateDisplay("score", score);
+    updateDisplay("lives", lives);
+    updateDisplay("bombs", bombs);
+    updateDisplay("timer", formatTime(time));
 }
 
-// Le timer augmente toutes les secondes
-setInterval(function () {
-    time = time + 1;
-    updateTimer();
-}, 1000);
+function startTimer() {
+    if (timerIntervalId !== null) return;
 
-// Affichage de depart
+    timerIntervalId = setInterval(function () {
+        time++;
+        updateScoreboard();
+    }, 1000);
+}
 
-updateScore();
-updateLives();
-updateTimer();
+function initScoreboard() {
+    displays = getDisplays();
+
+    if (!hasAllDisplays(displays)) {
+        console.error("Scoreboard introuvable dans le DOM.");
+        return;
+    }
+
+    updateScoreboard();
+    startTimer();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScoreboard);
+} else {
+    initScoreboard();
+}

@@ -25,7 +25,7 @@ player.focus();
 
 let pers = {
     position : {x : 0, y : 0,},
-    size : 20,
+    size : 80,
 }
 
 player.addEventListener("keydown", move)
@@ -50,3 +50,7 @@ function move(e){
         player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px)`
     }
 }
+
+
+
+
