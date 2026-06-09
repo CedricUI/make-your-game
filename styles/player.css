@@ -4,12 +4,10 @@
     height: 80px;
     transform: translate(0, 0);
     opacity: .5;
-
     background-image: url("../assets/characters/bomberman.png");
-  background-repeat: no-repeat;
-  image-rendering: auto;
-
-  /* transform: scale(1); */
+    background-repeat: no-repeat;
+    image-rendering: auto;
+    /* transform: scale(1); */
 }
 #player:focus{
     opacity: 1;

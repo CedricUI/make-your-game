@@ -1,6 +1,12 @@
+import  * as scoreboard from './rendering/scoreboard.js'
+import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
+
+
+// importation de la scoreboard
+scoreboard
+
 
 // Délimitation du terrain de jeu
-
 const playground = document.getElementById("playground")
 
 const playgroundLimit = {
@@ -9,19 +15,18 @@ const playgroundLimit = {
     right : 700,
     bottom : 700,
 }
-
 function playgroundParam(){
     playground.style.width = `${playgroundLimit.right}px`
     playground.style.height = `${playgroundLimit.bottom}px`
 }
 playgroundParam()
-// Définition du mouvement du personnage
 
+// Définition du mouvement du personnage
+moveBombermanAnimate
 const player = document.getElementById("player")
 
 player.setAttribute("tabindex", "0");
 player.focus();
-
 
 let pers = {
     position : {x : 0, y : 0,},
