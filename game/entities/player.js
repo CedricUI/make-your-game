@@ -1,7 +1,7 @@
 export class Player{
     name = "inconnu"
     position = {x : 0, y : 0}
-    size = 20
+    #size = 20
     life = 3
     speed = 10
 
@@ -16,7 +16,7 @@ export class Player{
     
     handleEvent(e) {
         
-        if(e.key === 'ArrowRight' && this.position.x < (this.right - this.size)){
+        if(e.key === 'ArrowRight' && this.position.x < (this.right - this.#size)){
             this.position.x += this.speed
             this.element.style.transform = `translate(${this.position.x}px, ${this.position.y}px)`
         }
@@ -28,7 +28,7 @@ export class Player{
             this.position.y -= this.speed
             this.element.style.transform = `translate(${this.position.x}px, ${this.position.y}px)`
         }
-        if(e.key === 'ArrowDown' && this.position.y < (this.bottom - this.size)){
+        if(e.key === 'ArrowDown' && this.position.y < (this.bottom - this.#size)){
             this.position.y += this.speed
             this.element.style.transform = `translate(${this.position.x}px, ${this.position.y}px)`
         }
