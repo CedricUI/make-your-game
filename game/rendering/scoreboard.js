@@ -1,0 +1,113 @@
+// =======================
+// TESTS TEMPORAIRES
+// =======================
+
+   document.addEventListener("keydown", function (event) {
+        if (event.key === "s") {
+            addScore(100);
+            console.log("Score +100");
+        }
+    
+        if (event.key === "v") {
+            loseLife();
+            console.log("Vie -1");
+        }
+        if (event.key === "l") {
+            winLife();
+            console.log("Vie +1");
+        }
+    
+    });
+
+
+
+// SCOREBOARD
+let score = 0;
+let lives = 3;
+let time = 0;
+let bombs = 1;
+let timerIntervalId = null;
+
+let displays = null;
+
+ function getDisplays() {
+    return {
+        score: document.getElementById("score"),
+        lives: document.getElementById("lives"),
+        bombs: document.getElementById("bombs"),
+        timer: document.getElementById("timer")
+    };
+}
+
+ function hasAllDisplays(displayMap) {
+    return Object.values(displayMap).every(Boolean);
+}
+
+// Fonction générique pour mettre à jour un élément
+ function updateDisplay(key, value) {
+    if (!displays || !displays[key]) return;
+    displays[key].textContent = value;
+}
+
+// Ajouter des points
+function addScore(points) {
+    score += points;
+    updateDisplay("score", score);
+}
+
+// Perdre une vie
+function loseLife() {
+    if (lives > 0) {
+        lives--;
+        updateDisplay("lives", lives);
+    }
+}
+
+function winLife() {
+    lives++;
+    updateDisplay("lives", lives);
+}
+
+// Transformer les secondes en format 00:00
+ function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    
+    return String(minutes).padStart(2, "0") + ":" +
+    String(remainingSeconds).padStart(2, "0");
+}
+
+// Mettre à jour tout l'affichage
+ function updateScoreboard() {
+    updateDisplay("score", score);
+    updateDisplay("lives", lives);
+    updateDisplay("bombs", bombs);
+    updateDisplay("timer", formatTime(time));
+}
+
+ function startTimer() {
+    if (timerIntervalId !== null) return;
+    
+    timerIntervalId = setInterval( function () {
+        time++;
+        updateScoreboard();
+    }, 1000);
+}
+
+ function initScoreboard() {
+    displays = getDisplays();
+    
+    if (!hasAllDisplays(displays)) {
+        console.error("Scoreboard introuvable dans le DOM.");
+        return;
+    }
+    
+    updateScoreboard();
+    startTimer();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScoreboard);
+} else {
+    initScoreboard();
+}
