@@ -13,9 +13,9 @@
 
 👤 Personne Cédric — Gameplay Core
 
-    [ ] Déplacement joueur smooth
+    [X] Déplacement joueur smooth
 
-    [ ] Gestion des collisions de base
+    [X] Gestion des collisions de base
 
 👤 Personne Sebastien — UI & Structure
 
