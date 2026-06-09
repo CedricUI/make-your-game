@@ -14,8 +14,7 @@ player.focus();
 
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
-console.log(bomberman)
-console.log(bomberman.size)
+console.log("Nom du joueur : ", bomberman.name)
 
 
 
