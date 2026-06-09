@@ -48,27 +48,49 @@ let pers = {
     size: 80 * playerScale, // hitbox cohérente
 }
 
+function collides(player, wall) {
+    return (
+        player.x < wall.x + wall.width &&
+        player.x + player.size > wall.x &&
+        player.y < wall.y + wall.height &&
+        player.y + player.size > wall.y
+    )
+}
+
 // Boucle de déplacement fluide
 function update() {
     const speed = 1
 
-    // on déplace l'intermédiaire de la div par le speed
-    if (keys.ArrowRight && pers.position.x < playgroundLimit.right - pers.size - 15) {
-        pers.position.x += speed
-    }
-    if (keys.ArrowLeft && pers.position.x > 0) {
-        pers.position.x -= speed
-    }
-    if (keys.ArrowUp && pers.position.y > 0) {
-        pers.position.y -= speed
-    }
-    if (keys.ArrowDown && pers.position.y < playgroundLimit.bottom - pers.size - 15) {
-        pers.position.y += speed
+    // Sauvegarde la position actuelle
+    let newX = pers.position.x
+    let newY = pers.position.y
+
+    // Calcule la nouvelle position souhaitée
+    if (keys.ArrowRight) newX += speed
+    if (keys.ArrowLeft)  newX -= speed
+    if (keys.ArrowUp)    newY -= speed
+    if (keys.ArrowDown)  newY += speed
+
+    // Clamp aux bords du terrain
+    newX = Math.max(0, Math.min(newX, playgroundLimit.right  - pers.size - 15))
+    newY = Math.max(0, Math.min(newY, playgroundLimit.bottom - pers.size - 15))
+
+    // Hitbox du joueur à la nouvelle position
+    const playerBox = { x: newX, y: newY, size: pers.size }
+
+    // Test collision axe X séparément
+    const boxX = { x: newX, y: pers.position.y, size: pers.size }
+    if (!walls.some(w => collides(boxX, w))) {
+        pers.position.x = newX
     }
 
-    // on change la taille du joueur par playerScale puis on le déplace de ca position / ca taille
-    player.style.transform = `scale(${playerScale}) translate(${pers.position.x / playerScale}px, ${pers.position.y / playerScale}px)`
+    // Test collision axe Y séparément
+    const boxY = { x: pers.position.x, y: newY, size: pers.size }
+    if (!walls.some(w => collides(boxY, w))) {
+        pers.position.y = newY
+    }
 
+    player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px) scale(${playerScale})`
     requestAnimationFrame(update)
 }
 
