@@ -12,6 +12,8 @@
 
 
   <title>Bomberman</title>
+  <!-- *************** Script ***************/ -->
+  <script type="module" src="./game/main.js"></script>
 </head>
 
 <body>
@@ -24,16 +26,16 @@
       <div>Bombes : <span id="bombs">1</span></div>
       <div>Temps : <span id="timer">00:00</span></div>
     </section>
-  </main>
 
+  </main>
   <div id="playground">
-    <span id="player" tabindex="0"></span>
+    <span id="player"></span>
   </div>
 
   <script src="./game/entities/wall.js"></script>
-  <script src="./game/entities/player.js"></script>
+  <!-- <script src="./game/entities/player.js"></script>
   <script src="./game/main.js"></script>
-  <script src="./game/scoreboard.js"></script>
-  <Script src="tests/tests.js"></Script>
+  <script src="./game/scoreboard.js"></script> -->
+  <!-- <Script src="tests/tests.js"></Script> -->
 </body>
 </html>

@@ -1,13 +1,29 @@
+import { Player } from './entities/player.js'
+import { Playground } from './world/playground.js'
+import  * as scoreboard from './rendering/scoreboard.js'
+import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
+
 // taille du personnage
 const playerScale = 0.6
+// importation de la scoreboard
+scoreboard
 
 // Délimitation du terrain de jeu
 const playground = document.getElementById("playground")
+const playgroundParam = new Playground(playground)
+playgroundParam.bottom = 800
+playgroundParam.right = 800
+playgroundParam.linit()
 
-// Définition du joueur
+// Définition du personnage bomberman
 const player = document.getElementById("player")
-player.setAttribute("tabindex", "0")
-player.focus()
+player.setAttribute("tabindex", "0");
+player.focus();
+moveBombermanAnimate
+
+const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
+bomberman.name = "Seb"
+console.log("Nom du joueur : ", bomberman.name)
 
 // Système de touches
 const keys = {
@@ -27,26 +43,7 @@ document.addEventListener("keyup", e => {
     if (keys[e.key] !== undefined) keys[e.key] = false
 })
 
-// Limites du terrain
-const playgroundLimit = {
-    left: 0,
-    top: 0,
-    right: 500,
-    bottom: 500,
-}
-
-// modifie les limites de la map
-function playgroundParam() {
-    playground.style.width = `${playgroundLimit.right}px`
-    playground.style.height = `${playgroundLimit.bottom}px`
-}
-playgroundParam()
-
-// Position du personnage
-let pers = {
-    position: { x: 0, y: 0 },
-    size: 80 * playerScale, // hitbox cohérente
-}
+bomberman.size = 80 * playerScale
 
 function collides(player, wall) {
     return (
@@ -62,8 +59,8 @@ function update() {
     const speed = 1
 
     // Sauvegarde la position actuelle
-    let newX = pers.position.x
-    let newY = pers.position.y
+    let newX = bomberman.position.x
+    let newY = bomberman.position.y
 
     // Calcule la nouvelle position souhaitée
     if (keys.ArrowRight) newX += speed
@@ -72,25 +69,25 @@ function update() {
     if (keys.ArrowDown)  newY += speed
 
     // Clamp aux bords du terrain
-    newX = Math.max(0, Math.min(newX, playgroundLimit.right  - pers.size - 15))
-    newY = Math.max(0, Math.min(newY, playgroundLimit.bottom - pers.size - 15))
+    newX = Math.max(0, Math.min(newX, playgroundParam.right  - bomberman.size - 15))
+    newY = Math.max(0, Math.min(newY, playgroundParam.bottom - bomberman.size - 15))
 
     // Hitbox du joueur à la nouvelle position
-    const playerBox = { x: newX, y: newY, size: pers.size }
+    const playerBox = { x: newX, y: newY, size: bomberman.size }
 
     // Test collision axe X séparément
-    const boxX = { x: newX, y: pers.position.y, size: pers.size }
+    const boxX = { x: newX, y: bomberman.position.y, size: bomberman.size }
     if (!walls.some(w => collides(boxX, w))) {
-        pers.position.x = newX
+        bomberman.position.x = newX
     }
 
     // Test collision axe Y séparément
-    const boxY = { x: pers.position.x, y: newY, size: pers.size }
+    const boxY = { x: bomberman.position.x, y: newY, size: bomberman.size }
     if (!walls.some(w => collides(boxY, w))) {
-        pers.position.y = newY
+        bomberman.position.y = newY
     }
 
-    player.style.transform = `translate(${pers.position.x}px, ${pers.position.y}px) scale(${playerScale})`
+    player.style.transform = `translate(${bomberman.position.x}px, ${bomberman.position.y}px) scale(${playerScale})`
     requestAnimationFrame(update)
 }
 
