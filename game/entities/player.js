@@ -1,7 +1,8 @@
 export class Player{
     name = "inconnu"
     position = {x : 0, y : 0}
-    size = 90
+    size = 100
+    playerScale = 0.6
     life = 3
     speed = 3
     keys = {

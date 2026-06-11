@@ -3,9 +3,10 @@ import { move } from './systems/movement.js'
 import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
+import  * as well from './entities/wall.js'
 
 // taille du personnage
-const playerScale = 0.6
+
 // importation de la scoreboard
 scoreboard
 // importation de mures
@@ -14,9 +15,7 @@ scoreboard
 // Délimitation du terrain de jeu
 const playground = document.getElementById("playground")
 const playgroundParam = new Playground(playground)
-playgroundParam.bottom = 800
-playgroundParam.right = 800
-playgroundParam.linit()
+playgroundParam.limit()
 
 // Définition du personnage bomberman
 const player = document.getElementById("player")
