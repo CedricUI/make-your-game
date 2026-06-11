@@ -69,23 +69,30 @@ export function move(player) {
     const prevX = player.position.x
     const prevY = player.position.y
 
-    if (player.keys.ArrowRight && player.position.x < player.right - player.size -7)
+    if (player.keys.ArrowRight && player.position.x < player.right - player.size -7){
         player.position.x += player.speed
+    }
 
-    if (player.keys.ArrowLeft && player.position.x > -15)
+    if (player.keys.ArrowLeft && player.position.x > -15){
         player.position.x -= player.speed
+    }
 
     // Rollback X seul si collision sur l'axe horizontal
-    if (isBlocked(player)) player.position.x = prevX
+    if (isBlocked(player)) {
+        player.position.x = prevX
+    }
 
-    if (player.keys.ArrowUp && player.position.y > -15)
+    if (player.keys.ArrowUp && player.position.y > -15){
         player.position.y -= player.speed
+    }
 
     if (player.keys.ArrowDown && player.position.y < player.bottom - player.size -10)
         player.position.y += player.speed
 
     // Rollback Y seul si collision sur l'axe vertical
-    if (isBlocked(player)) player.position.y = prevY
+    if (isBlocked(player)) {
+        player.position.y = prevY
+    }
 
     player.element.style.transform = `translate(${player.position.x}px, ${player.position.y}px)`
 
