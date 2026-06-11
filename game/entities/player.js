@@ -1,10 +1,10 @@
 export class Player{
     name = "inconnu"
     position = {x : 0, y : 0}
-    size = 100
+    size = 80
     playerScale = 0.6
     life = 3
-    speed = 3
+    speed = 1
     keys = {
         ArrowUp: false,
         ArrowDown: false,

@@ -1,5 +1,5 @@
 // --- LISTE DES MURS ---
-const walls = [
+export const walls = [
     // Exemple : un petit bloc 10x10 au centre
     { x: 80, y: 80, width: 80, height: 80 },
     { x: 240, y: 80, width: 80, height: 80 },

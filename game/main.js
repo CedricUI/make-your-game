@@ -3,7 +3,7 @@ import { move } from './systems/movement.js'
 import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
-import  * as well from './entities/wall.js'
+import  * as wall from './entities/wall.js'
 
 // taille du personnage
 
