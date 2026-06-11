@@ -1,4 +1,6 @@
 .wall {
     position: absolute;
-    background: #7b0000;
+    background-image: url("../assets/tools/mur.png");
+    background-repeat: no-repeat;
+    background-size: cover;
 }
