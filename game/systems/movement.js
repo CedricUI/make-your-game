@@ -50,9 +50,13 @@ import { walls } from '../entities/wall.js'
 function collides(player, wall) {
 
     return (
+        // player n'est pas complètement à droite du mur
         player.position.x < wall.x + wall.width &&
+        // player n'est pas complètement à gauche du mur
         player.position.x + player.size > wall.x &&
+        // player n'est pas complètement en dessous du mur
         player.position.y < wall.y + wall.height &&
+        // player n'est pas complètement au dessus du mur
         player.position.y + player.size > wall.y
     )
 }
