@@ -51,13 +51,13 @@ function collides(player, wall) {
 
     return (
         // player n'est pas complètement à droite du mur
-        player.position.x < wall.x + wall.width &&
+        player.position.x +15 < wall.x + wall.width &&
         // player n'est pas complètement à gauche du mur
-        player.position.x + player.size > wall.x &&
+        player.position.x + player.size -15 > wall.x &&
         // player n'est pas complètement en dessous du mur
-        player.position.y < wall.y + wall.height &&
+        player.position.y +15 < wall.y + wall.height &&
         // player n'est pas complètement au dessus du mur
-        player.position.y + player.size > wall.y
+        player.position.y + player.size -15 > wall.y
     )
 }
 
@@ -69,19 +69,19 @@ export function move(player) {
     const prevX = player.position.x
     const prevY = player.position.y
 
-    if (player.keys.ArrowRight && player.position.x < player.right - player.size)
+    if (player.keys.ArrowRight && player.position.x < player.right - player.size -7)
         player.position.x += player.speed
 
-    if (player.keys.ArrowLeft && player.position.x > 0)
+    if (player.keys.ArrowLeft && player.position.x > -15)
         player.position.x -= player.speed
 
     // Rollback X seul si collision sur l'axe horizontal
     if (isBlocked(player)) player.position.x = prevX
 
-    if (player.keys.ArrowUp && player.position.y > 0)
+    if (player.keys.ArrowUp && player.position.y > -15)
         player.position.y -= player.speed
 
-    if (player.keys.ArrowDown && player.position.y < player.bottom - player.size)
+    if (player.keys.ArrowDown && player.position.y < player.bottom - player.size -10)
         player.position.y += player.speed
 
     // Rollback Y seul si collision sur l'axe vertical
