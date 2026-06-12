@@ -1,0 +1,6 @@
+.bricks {
+    position: absolute;
+    background-image: url("../assets/tools/bricks.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+}

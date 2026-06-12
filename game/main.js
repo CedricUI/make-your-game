@@ -4,6 +4,7 @@ import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
 import  * as wall from './entities/wall.js'
+import  * as bricks from './world/bricks.js'
 
 // taille du personnage
 
