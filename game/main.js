@@ -5,6 +5,8 @@ import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
 import  * as wall from './entities/wall.js'
 import  * as bricks from './world/bricks.js'
+import { bomb as bombControl } from './systems/bomb.js'
+import { domElement } from './domElements.js'
 
 // taille du personnage
 
@@ -14,17 +16,18 @@ scoreboard
 // well
 
 // Délimitation du terrain de jeu
-const playground = document.getElementById("playground")
+const playground = domElement.playground
 const playgroundParam = new Playground(playground)
 playgroundParam.limit()
 
 // Définition du personnage bomberman
-const player = document.getElementById("player")
+const player = domElement.player
 player.setAttribute("tabindex", "0");
 player.focus();
 moveBombermanAnimate
 
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
-console.log("Nom du joueur : ", bomberman.element)
+console.log("Nom du joueur : ", bomberman.name)
 move(bomberman)
+bombControl(bomberman)

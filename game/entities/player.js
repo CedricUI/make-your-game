@@ -4,12 +4,13 @@ export class Player{
     size = 80
     playerScale = 0.6
     life = 3
-    speed = 1
+    speed = 3
     keys = {
         ArrowUp: false,
         ArrowDown: false,
         ArrowLeft: false,
-        ArrowRight: false
+        ArrowRight: false,
+        Space: "Space"
     }
 
     constructor(element, right, bottom) {
@@ -25,4 +26,5 @@ export class Player{
             if (this.keys[e.key] !== undefined) this.keys[e.key] = false
         })
     }
+
 }
