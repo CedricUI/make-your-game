@@ -1,0 +1,6 @@
+#ennemy {
+    display: inline-block;
+    font-size: 40px;
+    transform: scale(2);
+    transform-origin: top left;
+}

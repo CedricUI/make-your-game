@@ -1,5 +1,7 @@
 import { Player } from './entities/player.js'
+import { Ennemy } from './entities/ennemy.js'
 import { move } from './systems/movement.js'
+import { EnnemyMove} from './systems/ennemy-movement.js'
 import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
@@ -16,6 +18,8 @@ scoreboard
 // well
 
 // Délimitation du terrain de jeu
+// récupère l'id playground dans l'objet domElement
+// crée un objet Playground qui vas modifier la taille du terrain grace a la fonction limit
 const playground = domElement.playground
 const playgroundParam = new Playground(playground)
 playgroundParam.limit()
@@ -26,8 +30,15 @@ player.setAttribute("tabindex", "0");
 player.focus();
 moveBombermanAnimate
 
+
+
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
 console.log("Nom du joueur : ", bomberman.name)
 move(bomberman)
 bombControl(bomberman)
+
+const ennemy = domElement.ennemy
+const ennemys = new Ennemy(ennemy, 1, playgroundParam.right, playgroundParam.bottom)
+EnnemyMove(ennemys)
+EnnemyMove(ennemys)

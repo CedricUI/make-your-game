@@ -9,7 +9,6 @@
   transform-origin: top left;
   z-index: 9999;
   position: absolute;
-  border: 1px solid yellow;
   opacity: .5;
 }
 

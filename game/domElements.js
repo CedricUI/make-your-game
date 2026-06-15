@@ -1,6 +1,7 @@
+// sert a rassembler tous les éléments Html
 export const domElement = {
     body : document.querySelector('body'),
     playground : document.getElementById("playground"),
-    player : document.getElementById("player")
+    player : document.getElementById("player"),
+    ennemy : document.getElementById("ennemy")
 }
-
