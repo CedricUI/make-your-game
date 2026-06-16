@@ -1,7 +1,7 @@
 import { Player } from './entities/player.js'
 import { Ennemy } from './entities/ennemy.js'
 import { move } from './systems/movement.js'
-import { EnnemyMove} from './systems/ennemy-movement.js'
+import { EnnemyMove} from './systems/ennemyMovement.js'
 import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'

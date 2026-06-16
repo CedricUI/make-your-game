@@ -1,16 +1,16 @@
-export class Ennemy{
+export class Ennemy {
     name = "inconnu"
-    position = {x : 0, y : 0}
-    size = 80
-    playerScale = 0.6
-    speed = 1
+    position = { x: 10, y: 10 }  // coin libre, loin des murs
+    size = 60                      // taille réelle du sprite (font-size 40px, sans scale)
+    speed = 0.5
     keys = {
         ArrowUp: false,
         ArrowDown: false,
         ArrowLeft: false,
-        ArrowRight: false,
-        Space: "Space"
+        ArrowRight: true,          // démarre vers la droite
     }
+    currentDirection = "right"
+
     constructor(element, nbr, right, bottom) {
         this.nbr = nbr
         this.element = element
@@ -18,4 +18,3 @@ export class Ennemy{
         this.bottom = bottom
     }
 }
-
