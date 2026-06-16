@@ -9,7 +9,7 @@ export function bomb(player){
     player.element.addEventListener("keydown", function(e){
         if (player.keys.Space === e.code) {
             getBomb(player)
-            bombTimer(player)
+            bombTimer()
         }
     })
 }
@@ -32,7 +32,7 @@ function getBomb(player){
 }
 
 // Durée de la bombe 
-function bombTimer(player){
+function bombTimer(){
      setTimeout(() => {
         console.log("BOM!!!!")
         const bombClass = document.getElementsByClassName("bomb")
@@ -42,6 +42,4 @@ function bombTimer(player){
         if (boom) explosion(bombX, bombY)
         boom = false
     }, 5000);
-
-
 }
