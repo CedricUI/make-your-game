@@ -3,4 +3,5 @@
     background-image: url("../assets/tools/mur.png");
     background-repeat: no-repeat;
     background-size: cover;
+    z-index: 3;
 }
