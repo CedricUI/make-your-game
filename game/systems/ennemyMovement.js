@@ -1,11 +1,11 @@
-import { walls } from '../entities/wall.js'
+import { walls } from '../world/wall.js'
+import { bricks } from '../world/bricks.js'
 
 function direction(ennemy, way) {
     ennemy.keys.ArrowUp    = false;
     ennemy.keys.ArrowRight = false;
     ennemy.keys.ArrowDown  = false;
     ennemy.keys.ArrowLeft  = false;
-
     switch (way) {
         case "left":  ennemy.keys.ArrowLeft  = true; break;
         case "right": ennemy.keys.ArrowRight = true; break;
@@ -15,20 +15,23 @@ function direction(ennemy, way) {
     ennemy.currentDirection = way;
 }
 
-function collides(ennemy, wall) {
+function collides(ennemy, obstacle) {
     const ex = ennemy.position.x;
     const ey = ennemy.position.y;
     const s  = ennemy.size;
     return (
-        ex     < wall.x + wall.width  &&
-        ex + s > wall.x               &&
-        ey     < wall.y + wall.height &&
-        ey + s > wall.y
+        ex     < obstacle.x + obstacle.width  &&
+        ex + s > obstacle.x                   &&
+        ey     < obstacle.y + obstacle.height &&
+        ey + s > obstacle.y
     );
 }
 
 function isBlocked(ennemy) {
-    return walls.some(wall => collides(ennemy, wall));
+    return (
+        walls.some(w => collides(ennemy, w)) ||
+        bricks.some(b => collides(ennemy, b))
+    );
 }
 
 function canGo(ennemy, way) {
@@ -46,18 +49,19 @@ function canGo(ennemy, way) {
     const simY = y + (way === "down"  ? step : way === "up"   ? -step : 0);
     const sim  = { position: { x: simX, y: simY }, size: s };
 
-    return !walls.some(wall => collides(sim, wall));
+    return (
+        !walls.some(w => collides(sim, w)) &&
+        !bricks.some(b => collides(sim, b))
+    );
 }
 
 function randomDirection(ennemy) {
-    // Toutes les directions libres, demi-tour inclus
     const all  = ["right", "left", "up", "down"];
     const free = all.filter(d => canGo(ennemy, d));
-
     if (free.length > 0) {
         return free[Math.floor(Math.random() * free.length)];
     }
-    return ennemy.currentDirection; // coincé, on garde
+    return ennemy.currentDirection;
 }
 
 export function EnnemyMove(ennemy) {
@@ -68,7 +72,6 @@ export function EnnemyMove(ennemy) {
     const prevX = ennemy.position.x;
     const prevY = ennemy.position.y;
 
-    // Axe X
     if (ennemy.keys.ArrowRight && ennemy.position.x < ennemy.right - ennemy.size + 10) {
         ennemy.position.x += ennemy.speed;
     } else if (ennemy.keys.ArrowRight) {
@@ -86,7 +89,6 @@ export function EnnemyMove(ennemy) {
         direction(ennemy, randomDirection(ennemy));
     }
 
-    // Axe Y
     if (ennemy.keys.ArrowUp && ennemy.position.y > -30) {
         ennemy.position.y -= ennemy.speed;
     } else if (ennemy.keys.ArrowUp) {

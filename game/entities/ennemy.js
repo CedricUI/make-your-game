@@ -2,7 +2,7 @@ export class Ennemy {
     name = "inconnu"
     position = { x: 10, y: 10 }  // coin libre, loin des murs
     size = 60                      // taille réelle du sprite (font-size 40px, sans scale)
-    speed = 0.5
+    speed = 0.4
     keys = {
         ArrowUp: false,
         ArrowDown: false,

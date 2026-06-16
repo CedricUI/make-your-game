@@ -1,5 +1,5 @@
 // --- LISTE DES MURS ---
-const bricks = [
+ export const bricks = [
     // Exemple : un petit bloc 10x10 au centre
   
     { x: 160, y: 0, width: 80, height: 80 },
