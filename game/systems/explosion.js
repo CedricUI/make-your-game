@@ -1,0 +1,32 @@
+import { domElement } from '../domElements.js'
+
+export function explosion(bombX, bombY){
+    getExplosion(bombX, bombY)
+    console.log("EXPLOSION")
+    deleteExplosion()
+}
+
+function getExplosion(bombX, bombY){
+    // Création de la div exploision 
+    const parentDiv = document.createElement('div')
+    const enfantDiv1 = document.createElement('div')
+    const enfantDiv2 = document.createElement('div')
+    parentDiv.className = "explosion";
+    const content = document.createTextNode("FEU")
+    parentDiv.appendChild(content)
+    
+    // Placement de l'explosion
+    const playground = domElement.playground
+    parentDiv.style.transform = `translate(${bombX-80}px, ${bombY}px)`
+    parentDiv.appendChild(enfantDiv1)
+    parentDiv.appendChild(enfantDiv2)
+    playground.appendChild(parentDiv)
+}
+
+function deleteExplosion(){
+    setTimeout(() => {
+        const explosionClass = document.getElementsByClassName("explosion")
+        explosionClass[0].remove()           
+    }, 1000);
+    console.log("Terminer")
+}

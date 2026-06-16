@@ -1,0 +1,15 @@
+.explosion {
+    position: absolute;
+    border: #e5d691 2px solid;
+}
+.explosion div{
+    width: 230px;
+    height: 60px;
+    position: absolute;
+    background: linear-gradient(0.25turn, #e66465, #e5d691);
+    border-radius: 30%;
+    z-index: 0;
+}
+.explosion div:last-child{
+    transform:rotate(90deg);
+}

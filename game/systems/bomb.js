@@ -1,4 +1,9 @@
 import { domElement } from '../domElements.js'
+import { explosion } from './explosion.js'
+
+let boom = false
+let bombX = 0
+let bombY = 0
 
 export function bomb(player){
     player.element.addEventListener("keydown", function(e){
@@ -11,6 +16,8 @@ export function bomb(player){
 
 // Ajoute la bombe
 function getBomb(player){
+    bombX = player.position.x
+    bombY = player.position.y
     // Création de la div bombe
     const div = document.createElement('div')
     div.className = "bomb";
@@ -19,7 +26,7 @@ function getBomb(player){
 
     // Placement de la bombe
     const playground = domElement.playground
-    div.style.transform = `translate(${player.position.x}px, ${player.position.y}px)`
+    div.style.transform = `translate(${bombX}px, ${bombY}px)`
     playground.appendChild(div)
     console.log("Tic tac!")
 }
@@ -31,5 +38,8 @@ function bombTimer(){
         const bombClass = document.getElementsByClassName("bomb")
         console.log("bombClass : ", bombClass)
         bombClass[0].remove()
+        boom = true
+        if (boom) explosion(bombX, bombY)
+        boom = false
     }, 5000);
 }
