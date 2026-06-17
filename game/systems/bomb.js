@@ -33,13 +33,15 @@ function getBomb(player){
 
 // Durée de la bombe 
 function bombTimer(){
+    const x = bombX
+    const y = bombY
      setTimeout(() => {
         console.log("BOM!!!!")
         const bombClass = document.getElementsByClassName("bomb")
         console.log("bombClass : ", bombClass)
         bombClass[0].remove()
         boom = true
-        if (boom) explosion(bombX, bombY)
+        if (boom) explosion(x, y)
         boom = false
     }, 5000);
 }

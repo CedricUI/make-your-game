@@ -1,9 +1,11 @@
 import { domElement } from '../domElements.js'
+import { BreakBricks } from './breakingBricks.js'
 
 export function explosion(bombX, bombY){
     getExplosion(bombX, bombY)
     console.log("EXPLOSION")
     deleteExplosion()
+    BreakBricks(bombX, bombY)
 }
 
 function getExplosion(bombX, bombY){
@@ -26,7 +28,8 @@ function getExplosion(bombX, bombY){
 function deleteExplosion(){
     setTimeout(() => {
         const explosionClass = document.getElementsByClassName("explosion")
-        explosionClass[0].remove()           
+        explosionClass[0].remove()
     }, 1000);
     console.log("Terminer")
 }
+

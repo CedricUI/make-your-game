@@ -82,4 +82,7 @@ bricks.forEach(b => {
     el.style.width = b.width + "px"
     el.style.height = b.height + "px"
     playground.appendChild(el)
+
+    b.element = el   // ← on stocke l’élément DOM dans la brique
 })
+
