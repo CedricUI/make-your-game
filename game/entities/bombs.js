@@ -1,0 +1,49 @@
+const bombFrames = [
+    { x: 0, y: 0 },
+    { x: -75.5, y: 0 },
+    { x: -151, y: 0 },
+    { x: -224.6, y: 0 },
+
+  { x: 0.2, y: -83 },
+  { x: -76.2, y: -83 },
+  { x: -151.5, y: -83 },
+  { x: -225.4, y: -83 },
+
+  { x: 0, y: -158 },
+  { x: -78, y: -158 },
+  { x: -152, y: -158 },
+  { x: -227, y: -158 },
+
+  { x: -2, y: -227 },
+  { x: -80, y: -227 },
+  { x: -154, y: -227 },
+  { x: -228, y: -227 },
+]
+
+const bombAnimationSpeed = 250
+
+export function animateBombs() {
+  console.log("Animation des bombes")
+  const bomb = document.getElementsByClassName('bomb')
+
+  if (!bomb[0]) return
+
+
+  let currentFrame = 0
+
+const intervalId = setInterval(() => {
+      if (!bomb[0]) {
+        clearInterval(intervalId)
+        return
+      }
+
+      const frame = bombFrames[currentFrame]
+      bomb[0].style.backgroundPosition = `${frame.x}px ${frame.y}px`
+      currentFrame++
+
+      if (currentFrame >= bombFrames.length) {
+        clearInterval(intervalId)
+        bomb[0].remove()
+      }
+    }, bombAnimationSpeed)
+  }

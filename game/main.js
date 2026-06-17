@@ -10,8 +10,8 @@ import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
 import { domElement } from './domElements.js'
 
+// import  * as animateBombs from './entities/bombs.js'
 // taille du personnage
-
 // importation de la scoreboard
 scoreboard
 // importation de mures
@@ -42,3 +42,5 @@ const ennemy = domElement.ennemy
 const ennemys = new Ennemy(ennemy, 1, playgroundParam.right, playgroundParam.bottom)
 EnnemyMove(ennemys)
 EnnemyMove(ennemys)
+// animateBombs.animateBombs()
+  const bomb = document.getElementById("bombs")   

@@ -4,12 +4,15 @@ import { explosion } from './explosion.js'
 let boom = false
 let bombX = 0
 let bombY = 0
+import * as animateBombs from '../entities/bombs.js'
 
 export function bomb(player){
     player.element.addEventListener("keydown", function(e){
         if (player.keys.Space === e.code) {
             getBomb(player)
-            bombTimer()
+            animateBombs.animateBombs()
+
+            // bombTimer()
         }
     })
 }
@@ -23,7 +26,7 @@ function getBomb(player){
     div.className = "bomb";
     const content = document.createTextNode("Tic! Tac!")
     div.appendChild(content)
-
+    
     // Placement de la bombe
     const playground = domElement.playground
     div.style.transform = `translate(${bombX}px, ${bombY}px)`
@@ -42,4 +45,4 @@ function bombTimer(){
         if (boom) explosion(bombX, bombY)
         boom = false
     }, 5000);
-}
+}   
