@@ -12,7 +12,7 @@ export function BreakBricks(x, y) {
 }
 
 function collides(x, y, obstacle) {
-    const s = 100
+    const s = 150
 
     // chevauchement classique sur chaque axe
     const overlapX = x < obstacle.x + obstacle.width && x + s > obstacle.x
