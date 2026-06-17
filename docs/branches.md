@@ -6,3 +6,7 @@ Cette branche crée les mures indestructible
 Cette branche crée un ennemy et le fait bouger aléatoirement
 ## feat/breakingbricks
 Cette branche sert a rendre possible le cassage de bircks via les bombes
+## feat/fix
+Cette branche corrige les multiples RAF
+le placement de la bonb
+afficher un compteur de fps

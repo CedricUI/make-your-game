@@ -9,6 +9,7 @@ import  * as wall from './world/wall.js'
 import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
 import { domElement } from './domElements.js'
+import { createFpsCounter } from './rendering/fpsCounter.js'
 
 // taille du personnage
 
@@ -35,10 +36,17 @@ moveBombermanAnimate
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
 console.log("Nom du joueur : ", bomberman.name)
-move(bomberman)
 bombControl(bomberman)
 
 const ennemy = domElement.ennemy
 const ennemys = new Ennemy(ennemy, 1, playgroundParam.right, playgroundParam.bottom)
-EnnemyMove(ennemys)
-EnnemyMove(ennemys)
+
+const fpsCounter = createFpsCounter()
+
+function gameLoop() {
+    move(bomberman)
+    EnnemyMove(ennemys)
+    fpsCounter.update()
+    requestAnimationFrame(gameLoop)
+}
+requestAnimationFrame(gameLoop)

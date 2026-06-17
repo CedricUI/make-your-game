@@ -107,5 +107,4 @@ export function EnnemyMove(ennemy) {
     }
 
     ennemy.element.style.transform = `translate(${ennemy.position.x}px, ${ennemy.position.y}px)`;
-    requestAnimationFrame(EnnemyMove.bind(null, ennemy));
 }

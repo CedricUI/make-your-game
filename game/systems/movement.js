@@ -87,5 +87,4 @@ export function move(player) {
     }
 
     player.element.style.transform = `translate(${player.position.x}px, ${player.position.y}px)`
-    requestAnimationFrame(move.bind(null, player))
 }

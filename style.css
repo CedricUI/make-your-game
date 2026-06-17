@@ -34,3 +34,17 @@ h1 {
     grid-template-columns: repeat(13, 50px);
     grid-template-rows: repeat(13, 50px);
 }
+
+#fps-counter {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #0f0;
+    font-family: monospace;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 9999;
+    pointer-events: none;
+}
