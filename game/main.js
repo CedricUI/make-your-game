@@ -43,9 +43,15 @@ const ennemys = new Ennemy(ennemy, 1, playgroundParam.right, playgroundParam.bot
 
 const fpsCounter = createFpsCounter()
 
-function gameLoop() {
-    move(bomberman)
-    EnnemyMove(ennemys)
+// on calcule le delta pour normaliser le déplacement du personage
+let lastTime = performance.now()
+
+function gameLoop(currentTime) {
+    const deltaTime = (currentTime - lastTime) / 1000 // en secondes
+    lastTime = currentTime
+
+    move(bomberman, deltaTime)
+    EnnemyMove(ennemys, deltaTime)
     fpsCounter.update()
     requestAnimationFrame(gameLoop)
 }

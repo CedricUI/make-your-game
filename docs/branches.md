@@ -10,3 +10,4 @@ Cette branche sert a rendre possible le cassage de bircks via les bombes
 Cette branche corrige les multiples RAF
 le placement de la bonb
 afficher un compteur de fps
+normaliser le déplacement du personnage

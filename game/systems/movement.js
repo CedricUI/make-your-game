@@ -64,27 +64,24 @@ function isBlocked(player) {
     )
 }
 
-export function move(player) {
+export function move(player, deltaTime) {
     const prevX = player.position.x
     const prevY = player.position.y
+    const distance = player.speed * deltaTime * 60 // voir note plus bas
 
     if (player.keys.ArrowRight && player.position.x < player.right - player.size - 7)
-        player.position.x += player.speed
+        player.position.x += distance
     if (player.keys.ArrowLeft && player.position.x > -15)
-        player.position.x -= player.speed
-
+        player.position.x -= distance
     if (isBlocked(player)) {
         player.position.x = prevX
     }
-
     if (player.keys.ArrowUp && player.position.y > -15)
-        player.position.y -= player.speed
+        player.position.y -= distance
     if (player.keys.ArrowDown && player.position.y < player.bottom - player.size - 10)
-        player.position.y += player.speed
-
+        player.position.y += distance
     if (isBlocked(player)) {
         player.position.y = prevY
     }
-
     player.element.style.transform = `translate(${player.position.x}px, ${player.position.y}px)`
 }
