@@ -1,16 +1,17 @@
 import { domElement } from '../domElements.js'
 import { explosion } from './explosion.js'
+import {animateBomb} from '../entities/bombs.js'
 
 let boom = false
 let bombX = 0
 let bombY = 0
-import * as animateBombs from '../entities/bombs.js'
 
 export function bomb(player){
     player.element.addEventListener("keydown", function(e){
         if (player.keys.Space === e.code) {
             getBomb(player)
-            animateBombs.animateBombs()
+            console.log("animation dans la fonction bomb")
+            animateBomb()
 
             // bombTimer()
         }

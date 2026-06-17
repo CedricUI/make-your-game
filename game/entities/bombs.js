@@ -1,3 +1,4 @@
+
 const bombFrames = [
     { x: 0, y: 0 },
     { x: -75.5, y: 0 },
@@ -22,28 +23,31 @@ const bombFrames = [
 
 const bombAnimationSpeed = 250
 
-export function animateBombs() {
-  console.log("Animation des bombes")
+export function animateBomb() {
   const bomb = document.getElementsByClassName('bomb')
-
-  if (!bomb[0]) return
-
-
-  let currentFrame = 0
-
-const intervalId = setInterval(() => {
-      if (!bomb[0]) {
-        clearInterval(intervalId)
-        return
-      }
-
-      const frame = bombFrames[currentFrame]
-      bomb[0].style.backgroundPosition = `${frame.x}px ${frame.y}px`
-      currentFrame++
-
-      if (currentFrame >= bombFrames.length) {
-        clearInterval(intervalId)
-        bomb[0].remove()
-      }
-    }, bombAnimationSpeed)
+  
+  if (!bomb) {
+    console.log("Erreur : la div .bomb n'existe pas")
+    return
   }
+  
+  let currentFrame = 0
+  
+  function updateBombFrame() {
+    
+    const frame = bombFrames[currentFrame]
+    bomb[0].style.backgroundPosition = `${frame.x}px ${frame.y}px`
+
+    currentFrame++
+
+    if (currentFrame >= bombFrames.length) {
+      currentFrame = 0
+      bomb[0].remove()
+      clearInterval(animation)
+    }
+  }
+
+  updateBombFrame()
+  const animation = setInterval(updateBombFrame, bombAnimationSpeed)
+
+}
