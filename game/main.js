@@ -9,6 +9,7 @@ import  * as wall from './world/wall.js'
 import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
 import { domElement } from './domElements.js'
+import { createFpsCounter } from './rendering/fpsCounter.js'
 
 // import  * as animateBombs from './entities/bombs.js'
 // taille du personnage
@@ -35,12 +36,23 @@ moveBombermanAnimate
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
 console.log("Nom du joueur : ", bomberman.name)
-move(bomberman)
 bombControl(bomberman)
 
 const ennemy = domElement.ennemy
 const ennemys = new Ennemy(ennemy, 1, playgroundParam.right, playgroundParam.bottom)
-EnnemyMove(ennemys)
-EnnemyMove(ennemys)
-// animateBombs.animateBombs()
-  const bomb = document.getElementById("bombs")   
+
+const fpsCounter = createFpsCounter()
+
+// on calcule le delta pour normaliser le déplacement du personage
+let lastTime = performance.now()
+
+function gameLoop(currentTime) {
+    const deltaTime = (currentTime - lastTime) / 1000 // en secondes
+    lastTime = currentTime
+
+    move(bomberman, deltaTime)
+    EnnemyMove(ennemys, deltaTime)
+    fpsCounter.update()
+    requestAnimationFrame(gameLoop)
+}
+requestAnimationFrame(gameLoop)

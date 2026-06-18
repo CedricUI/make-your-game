@@ -18,8 +18,6 @@ export function bomb(player){
 
 // Ajoute la bombe
 function getBomb(player){
-    bombX = player.position.x
-    bombY = player.position.y
     
     bombId++
     
@@ -29,8 +27,20 @@ function getBomb(player){
     div.dataset.id = `${bombId}`
     
     // Placement de la bombe
+    const cellSize = 80
+
+    // centre réel du joueur, pas son coin haut-gauche
+    const playerCenterX = player.position.x + player.size / 2
+    const playerCenterY = player.position.y + player.size / 2
+
+    const col = Math.floor(playerCenterX / cellSize)
+    const row = Math.floor(playerCenterY / cellSize)
+
+    bombX = col * cellSize + cellSize / 2
+    bombY = row * cellSize + cellSize / 2
+
     const playground = domElement.playground
-    div.style.transform = `translate(${bombX}px, ${bombY}px)`
+    div.style.transform = `translate(${bombX}px, ${bombY}px) translate(-50%, -50%)`
     playground.appendChild(div)
     
     animateBomb(bombId)
@@ -40,13 +50,14 @@ function getBomb(player){
 
 // Durée de la bombe 
 function bombTimer(){
-    setTimeout(() => {
+    const x = bombX
+    const y = bombY
+     setTimeout(() => {
         console.log("BOM!!!!")
         const bombClass = document.getElementsByClassName("bomb")
             
         boom = true
-        if (boom) explosion(bombX, bombY)
+        if (boom) explosion(x, y)
             boom = false
-        
     }, 2500);
 }   

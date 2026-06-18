@@ -34,78 +34,67 @@ function isBlocked(ennemy) {
     );
 }
 
-function canGo(ennemy, way) {
-    const s    = ennemy.size;
-    const x    = ennemy.position.x;
-    const y    = ennemy.position.y;
-    const step = ennemy.speed;
-
+function canGo(ennemy, way, distance) {
+    const s = ennemy.size;
+    const x = ennemy.position.x;
+    const y = ennemy.position.y;
     if (way === "right" && x >= ennemy.right  - s + 10) return false;
     if (way === "left"  && x <= -15)                    return false;
     if (way === "up"    && y <= -30)                    return false;
     if (way === "down"  && y >= ennemy.bottom - s - 10) return false;
-
-    const simX = x + (way === "right" ? step : way === "left" ? -step : 0);
-    const simY = y + (way === "down"  ? step : way === "up"   ? -step : 0);
+    const simX = x + (way === "right" ? distance : way === "left" ? -distance : 0);
+    const simY = y + (way === "down"  ? distance : way === "up"   ? -distance : 0);
     const sim  = { position: { x: simX, y: simY }, size: s };
-
     return (
         !walls.some(w => collides(sim, w)) &&
         !bricks.some(b => collides(sim, b))
     );
 }
 
-function randomDirection(ennemy) {
+function randomDirection(ennemy, distance) {
     const all  = ["right", "left", "up", "down"];
-    const free = all.filter(d => canGo(ennemy, d));
+    const free = all.filter(d => canGo(ennemy, d, distance));
     if (free.length > 0) {
         return free[Math.floor(Math.random() * free.length)];
     }
     return ennemy.currentDirection;
 }
 
-export function EnnemyMove(ennemy) {
+export function EnnemyMove(ennemy, deltaTime) {
+    const distance = ennemy.speed * deltaTime * 60
+
     if (!ennemy.currentDirection) {
         direction(ennemy, "right");
     }
-
     const prevX = ennemy.position.x;
     const prevY = ennemy.position.y;
-
     if (ennemy.keys.ArrowRight && ennemy.position.x < ennemy.right - ennemy.size + 10) {
-        ennemy.position.x += ennemy.speed;
+        ennemy.position.x += distance;
     } else if (ennemy.keys.ArrowRight) {
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     if (ennemy.keys.ArrowLeft && ennemy.position.x > -15) {
-        ennemy.position.x -= ennemy.speed;
+        ennemy.position.x -= distance;
     } else if (ennemy.keys.ArrowLeft) {
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     if (ennemy.position.x !== prevX && isBlocked(ennemy)) {
         ennemy.position.x = prevX;
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     if (ennemy.keys.ArrowUp && ennemy.position.y > -30) {
-        ennemy.position.y -= ennemy.speed;
+        ennemy.position.y -= distance;
     } else if (ennemy.keys.ArrowUp) {
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     if (ennemy.keys.ArrowDown && ennemy.position.y < ennemy.bottom - ennemy.size - 10) {
-        ennemy.position.y += ennemy.speed;
+        ennemy.position.y += distance;
     } else if (ennemy.keys.ArrowDown) {
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     if (ennemy.position.y !== prevY && isBlocked(ennemy)) {
         ennemy.position.y = prevY;
-        direction(ennemy, randomDirection(ennemy));
+        direction(ennemy, randomDirection(ennemy, distance));
     }
-
     ennemy.element.style.transform = `translate(${ennemy.position.x}px, ${ennemy.position.y}px)`;
-    requestAnimationFrame(EnnemyMove.bind(null, ennemy));
 }

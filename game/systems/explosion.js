@@ -1,9 +1,11 @@
 import { domElement } from '../domElements.js'
+import { BreakBricks } from './breakingBricks.js'
 
 export function explosion(bombX, bombY){
     getExplosion(bombX, bombY)
     console.log("EXPLOSION")
     deleteExplosion()
+    BreakBricks(bombX - 100, bombY - 100)
 }
 
 function getExplosion(bombX, bombY){
@@ -17,7 +19,7 @@ function getExplosion(bombX, bombY){
     
     // Placement de l'explosion
     const playground = domElement.playground
-    parentDiv.style.transform = `translate(${bombX-80}px, ${bombY}px)`
+    parentDiv.style.transform = `translate(${bombX-120}px, ${bombY - 40}px)`
     parentDiv.appendChild(enfantDiv1)
     parentDiv.appendChild(enfantDiv2)
     playground.appendChild(parentDiv)
@@ -26,7 +28,8 @@ function getExplosion(bombX, bombY){
 function deleteExplosion(){
     setTimeout(() => {
         const explosionClass = document.getElementsByClassName("explosion")
-        explosionClass[0].remove()           
+        explosionClass[0].remove()
     }, 1000);
     console.log("Terminer")
 }
+
