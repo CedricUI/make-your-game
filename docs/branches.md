@@ -11,3 +11,5 @@ Cette branche corrige les multiples RAF
 le placement de la bonb
 afficher un compteur de fps
 normaliser le déplacement du personnage
+## feat/animatebomb
+Cette branche gère l'animation des bombe .
