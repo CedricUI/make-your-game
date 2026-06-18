@@ -16,17 +16,24 @@ export function bomb(player){
 
 // Ajoute la bombe
 function getBomb(player){
-    bombX = player.position.x
-    bombY = player.position.y
-    // Création de la div bombe
+    const cellSize = 80
+
+    // centre réel du joueur, pas son coin haut-gauche
+    const playerCenterX = player.position.x + player.size / 2
+    const playerCenterY = player.position.y + player.size / 2
+
+    const col = Math.floor(playerCenterX / cellSize)
+    const row = Math.floor(playerCenterY / cellSize)
+
+    bombX = col * cellSize + cellSize / 2
+    bombY = row * cellSize + cellSize / 2
+
     const div = document.createElement('div')
     div.className = "bomb";
     const content = document.createTextNode("Tic! Tac!")
     div.appendChild(content)
-
-    // Placement de la bombe
     const playground = domElement.playground
-    div.style.transform = `translate(${bombX}px, ${bombY}px)`
+    div.style.transform = `translate(${bombX}px, ${bombY}px) translate(-50%, -50%)`
     playground.appendChild(div)
     console.log("Tic tac!")
 }

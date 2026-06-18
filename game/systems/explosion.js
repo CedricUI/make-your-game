@@ -5,7 +5,7 @@ export function explosion(bombX, bombY){
     getExplosion(bombX, bombY)
     console.log("EXPLOSION")
     deleteExplosion()
-    BreakBricks(bombX, bombY)
+    BreakBricks(bombX - 100, bombY - 100)
 }
 
 function getExplosion(bombX, bombY){
@@ -19,7 +19,7 @@ function getExplosion(bombX, bombY){
     
     // Placement de l'explosion
     const playground = domElement.playground
-    parentDiv.style.transform = `translate(${bombX-80}px, ${bombY}px)`
+    parentDiv.style.transform = `translate(${bombX-120}px, ${bombY - 40}px)`
     parentDiv.appendChild(enfantDiv1)
     parentDiv.appendChild(enfantDiv2)
     playground.appendChild(parentDiv)
