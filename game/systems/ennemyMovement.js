@@ -38,9 +38,9 @@ function canGo(ennemy, way, distance) {
     const s = ennemy.size;
     const x = ennemy.position.x;
     const y = ennemy.position.y;
-    if (way === "right" && x >= ennemy.right  - s + 10) return false;
-    if (way === "left"  && x <= -15)                    return false;
-    if (way === "up"    && y <= -30)                    return false;
+    if (way === "right" && x >= ennemy.right - s) return false;
+    if (way === "left"  && x <= 0)                return false;
+    if (way === "up"    && y <= 0)                return false;
     if (way === "down"  && y >= ennemy.bottom - s - 10) return false;
     const simX = x + (way === "right" ? distance : way === "left" ? -distance : 0);
     const simY = y + (way === "down"  ? distance : way === "up"   ? -distance : 0);
@@ -68,12 +68,12 @@ export function EnnemyMove(ennemy, deltaTime) {
     }
     const prevX = ennemy.position.x;
     const prevY = ennemy.position.y;
-    if (ennemy.keys.ArrowRight && ennemy.position.x < ennemy.right - ennemy.size + 10) {
+    if (ennemy.keys.ArrowRight && ennemy.position.x < ennemy.right - ennemy.size) {
         ennemy.position.x += distance;
     } else if (ennemy.keys.ArrowRight) {
         direction(ennemy, randomDirection(ennemy, distance));
     }
-    if (ennemy.keys.ArrowLeft && ennemy.position.x > -15) {
+    if (ennemy.keys.ArrowLeft && ennemy.position.x > 0) {
         ennemy.position.x -= distance;
     } else if (ennemy.keys.ArrowLeft) {
         direction(ennemy, randomDirection(ennemy, distance));
@@ -82,7 +82,7 @@ export function EnnemyMove(ennemy, deltaTime) {
         ennemy.position.x = prevX;
         direction(ennemy, randomDirection(ennemy, distance));
     }
-    if (ennemy.keys.ArrowUp && ennemy.position.y > -30) {
+    if (ennemy.keys.ArrowUp && ennemy.position.y > 0) {
         ennemy.position.y -= distance;
     } else if (ennemy.keys.ArrowUp) {
         direction(ennemy, randomDirection(ennemy, distance));
