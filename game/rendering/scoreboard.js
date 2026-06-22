@@ -48,13 +48,13 @@ let displays = null;
 }
 
 // Ajouter des points
-export function addScore(points) {
+function addScore(points) {
     score += points;
     updateDisplay("score", score);
 }
 
 // Perdre une vie
-export function loseLife() {
+function loseLife() {
     if (lives > 0) {
         lives--;
         updateDisplay("lives", lives);

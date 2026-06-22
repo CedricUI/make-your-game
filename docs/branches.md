@@ -15,8 +15,3 @@ normaliser le déplacement du personnage
 Cette branche gère l'animation des bombe .
 ## feat/pause
 Cette branche gère le menu pause
-## feat/gamesys
-Cette branceh gère tout le système de jeu :
--score quand on casse les bircks
--gagner quand on tue l'ennemy
--les dégats des bombes sur le player et l'ennemy
