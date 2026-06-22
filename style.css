@@ -52,16 +52,104 @@ h1 {
 #pause-menu {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.7);
+    background:
+        radial-gradient(circle at center, rgba(241, 196, 15, 0.14), transparent 48%),
+        rgba(6, 6, 6, 0.82);
     color: white;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 3rem;
     z-index: 999;
+    padding: 24px;
 }
 
 #pause-menu.hidden {
     display: none;
+}
+
+.pause-panel {
+    width: min(460px, 100%);
+    padding: 28px 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #2b2b2b, #111);
+    border: 3px solid #f1c40f;
+    border-radius: 16px;
+    box-shadow:
+        0 0 20px rgba(241, 196, 15, 0.24),
+        0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.pause-kicker {
+    margin: 0 0 8px;
+    color: #f1c40f;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.2rem;
+}
+
+.pause-title {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 7vw, 3.3rem);
+    text-transform: uppercase;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pause-message {
+    margin: 14px 0 0;
+    font-size: 1.05rem;
+    color: #f0f0f0;
+}
+
+.pause-hint {
+    margin: 10px 0 0;
+    font-size: 1rem;
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+.pause-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.pause-actions button {
+    min-width: 150px;
+    padding: 12px 18px;
+    background: linear-gradient(180deg, #1f1f1f, #090909);
+    color: white;
+    border: 2px solid #f1c40f;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pause-actions button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #2c2c2c, #101010);
+    box-shadow: 0 8px 18px rgba(241, 196, 15, 0.22);
+}
+
+.pause-actions button:active {
+    transform: translateY(0);
+}
+
+@media screen and (max-width: 520px) {
+    .pause-panel {
+        padding: 24px 18px;
+    }
+
+    .pause-actions {
+        flex-direction: column;
+    }
+
+    .pause-actions button {
+        width: 100%;
+    }
 }

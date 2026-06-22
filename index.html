@@ -37,9 +37,18 @@
     <span id="ennemy"></span>
   </div>
 
-  <div id="pause-menu" class="hidden">
-      <h1>PAUSE</h1>
-      <p>Appuie sur Échap pour reprendre</p>
+  <div id="pause-menu" class="hidden" aria-hidden="true">
+    <div class="pause-panel">
+      <p class="pause-kicker">Bomberman</p>
+      <h2 class="pause-title">Pause</h2>
+      <p class="pause-message">La partie est en attente.</p>
+      <p class="pause-hint">Appuie sur Echap pour reprendre</p>
+
+      <div class="pause-actions">
+        <button id="pause-resume" type="button">Reprendre</button>
+        <button id="pause-restart" type="button">Recommencer</button>
+      </div>
+    </div>
   </div>
 
 
