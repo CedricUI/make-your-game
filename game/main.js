@@ -8,6 +8,7 @@ import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
 import  * as wall from './world/wall.js'
 import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
+import { updateBombs } from './systems/bomb.js'
 import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
@@ -56,6 +57,7 @@ function gameLoop(currentTime) {
     if (!isGamePaused()) {
         move(bomberman, deltaTime)
         EnnemyMove(ennemys, deltaTime)
+        updateBombs(deltaTime)
         fpsCounter.update()
     }
     requestAnimationFrame(gameLoop)
