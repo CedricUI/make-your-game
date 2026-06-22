@@ -4,7 +4,7 @@ export class Player{
     size = 80
     playerScale = 0.6
     life = 3
-    speed = 1
+    speed = 2
     keys = {
         ArrowUp: false,
         ArrowDown: false,

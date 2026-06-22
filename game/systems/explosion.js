@@ -1,11 +1,11 @@
 import { domElement } from '../domElements.js'
 import { BreakBricks } from './breakingBricks.js'
 
-export function explosion(bombX, bombY){
+export function explosion(bombX, bombY, player, ennemy){
     getExplosion(bombX, bombY)
     console.log("EXPLOSION")
     deleteExplosion()
-    BreakBricks(bombX - 100, bombY - 100)
+    BreakBricks(bombX - 100, bombY - 100, player, ennemy)
 }
 
 function getExplosion(bombX, bombY){

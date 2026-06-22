@@ -13,6 +13,7 @@ import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
 
+
 // import  * as animateBombs from './entities/bombs.js'
 // taille du personnage
 // importation de la scoreboard
@@ -58,7 +59,7 @@ function gameLoop(currentTime) {
     if (!isGamePaused()) {
         move(bomberman, deltaTime)
         EnnemyMove(ennemys, deltaTime)
-        updateBombs(deltaTime)
+        updateBombs(deltaTime, bomberman, ennemys)
         updateBombAnimations(deltaTime)
         fpsCounter.update()
     }
