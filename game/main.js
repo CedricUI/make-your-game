@@ -16,10 +16,8 @@ import { initPauseMenu, isGamePaused } from './systems/pause.js'
 
 // importation de la scoreboard
 scoreboard
-
 // importation des animations
 moveBombermanAnimate
-
 // importation des murs et briques
 wall
 bricks
@@ -33,10 +31,8 @@ playgroundParam.limit()
 const player = domElement.player
 player.setAttribute("tabindex", "0")
 player.focus()
-
 const bomberman = new Player(player, playgroundParam.right, playgroundParam.bottom)
 bomberman.name = "Seb"
-
 console.log("Nom du joueur : ", bomberman.name)
 
 // Gestion des bombes
@@ -56,25 +52,18 @@ let lastTime = performance.now()
 initPauseMenu()
 
 function gameLoop(currentTime) {
-  const deltaTime = (currentTime - lastTime) / 1000
-  lastTime = currentTime
-
-  if (!isGamePaused()) {
-    move(bomberman, deltaTime)
-
-    const prevX = ennemys.position.x
-    const prevY = ennemys.position.y
-
-    EnnemyMove(ennemys, deltaTime)
-    animateEnnemy(ennemys, currentTime, prevX, prevY)
-
-    updateBombs(deltaTime)
-    updateBombAnimations(deltaTime)
-
-    fpsCounter.update()
-  }
-
-  requestAnimationFrame(gameLoop)
+    const deltaTime = (currentTime - lastTime) / 1000
+    lastTime = currentTime
+    if (!isGamePaused()) {
+        move(bomberman, deltaTime)
+        const prevX = ennemys.position.x
+        const prevY = ennemys.position.y
+        EnnemyMove(ennemys, deltaTime)
+        animateEnnemy(ennemys, currentTime, prevX, prevY)
+        updateBombs(deltaTime, bomberman, ennemys)
+        updateBombAnimations(deltaTime)
+        fpsCounter.update()
+    }
+    requestAnimationFrame(gameLoop)
 }
-
 requestAnimationFrame(gameLoop)
