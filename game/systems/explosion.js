@@ -32,4 +32,3 @@ function deleteExplosion(){
     }, 1000);
     console.log("Terminer")
 }
-

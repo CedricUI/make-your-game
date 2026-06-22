@@ -7,8 +7,8 @@ import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
 import  * as wall from './world/wall.js'
 import  * as bricks from './world/bricks.js'
-import { bomb as bombControl } from './systems/bomb.js'
-import { updateBombs } from './systems/bomb.js'
+import { bomb as bombControl, updateBombs } from './systems/bomb.js'
+import { updateBombAnimations } from './entities/bombs.js'
 import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
@@ -51,6 +51,7 @@ let lastTime = performance.now()
 // menu pause
 initPauseMenu()
 
+
 function gameLoop(currentTime) {
     const deltaTime = (currentTime - lastTime) / 1000
     lastTime = currentTime
@@ -58,6 +59,7 @@ function gameLoop(currentTime) {
         move(bomberman, deltaTime)
         EnnemyMove(ennemys, deltaTime)
         updateBombs(deltaTime)
+        updateBombAnimations(deltaTime)
         fpsCounter.update()
     }
     requestAnimationFrame(gameLoop)
