@@ -14,6 +14,12 @@ import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
 
+<<<<<<< HEAD
+=======
+
+// import  * as animateBombs from './entities/bombs.js'
+// taille du personnage
+>>>>>>> a476102 (refactor: add ennemy kill withe bomb)
 // importation de la scoreboard
 scoreboard
 
@@ -56,25 +62,16 @@ let lastTime = performance.now()
 initPauseMenu()
 
 function gameLoop(currentTime) {
-  const deltaTime = (currentTime - lastTime) / 1000
-  lastTime = currentTime
-
-  if (!isGamePaused()) {
-    move(bomberman, deltaTime)
-
-    const prevX = ennemys.position.x
-    const prevY = ennemys.position.y
-
-    EnnemyMove(ennemys, deltaTime)
-    animateEnnemy(ennemys, currentTime, prevX, prevY)
-
-    updateBombs(deltaTime)
-    updateBombAnimations(deltaTime)
-
-    fpsCounter.update()
-  }
-
-  requestAnimationFrame(gameLoop)
+    const deltaTime = (currentTime - lastTime) / 1000
+    lastTime = currentTime
+    if (!isGamePaused()) {
+        move(bomberman, deltaTime)
+        EnnemyMove(ennemys, deltaTime)
+        updateBombs(deltaTime, bomberman, ennemys)
+        updateBombAnimations(deltaTime)
+        fpsCounter.update()
+    }
+    requestAnimationFrame(gameLoop)
 }
 
 requestAnimationFrame(gameLoop)
