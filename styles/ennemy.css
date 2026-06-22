@@ -5,3 +5,17 @@
     position: absolute;
     z-index: 9999;
 }
+#ennemy {
+  width: 80px;
+  height: 80px;
+  background-image: url("../assets/characters/bad.png");
+  background-repeat: no-repeat;
+  background-size: 560px 320px;  /* taille totale du spritesheet */
+  background-position: 0px 0px;  /* premier frame */
+  image-rendering: auto;
+  transform-origin: top left;
+  z-index: 9999;
+  position: absolute;
+  opacity: 1;
+
+}

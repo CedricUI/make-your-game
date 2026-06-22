@@ -5,6 +5,7 @@ import { EnnemyMove} from './systems/ennemyMovement.js'
 import { Playground } from './world/playground.js'
 import  * as scoreboard from './rendering/scoreboard.js'
 import  * as moveBombermanAnimate from './rendering/moveBomberman.js'
+import { animateEnnemy } from './rendering/moveEnnemy.js'
 import  * as wall from './world/wall.js'
 import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
@@ -51,7 +52,10 @@ function gameLoop(currentTime) {
     lastTime = currentTime
 
     move(bomberman, deltaTime)
+    const prevX = ennemys.position.x
+    const prevY = ennemys.position.y
     EnnemyMove(ennemys, deltaTime)
+    animateEnnemy(ennemys, currentTime, prevX, prevY)
     fpsCounter.update()
     requestAnimationFrame(gameLoop)
 }
