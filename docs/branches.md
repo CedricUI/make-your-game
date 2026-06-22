@@ -13,3 +13,5 @@ afficher un compteur de fps
 normaliser le déplacement du personnage
 ## feat/animatebomb
 Cette branche gère l'animation des bombe .
+## feat/pause
+Cette branche gère le menu pause

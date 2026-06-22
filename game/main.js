@@ -10,6 +10,7 @@ import  * as bricks from './world/bricks.js'
 import { bomb as bombControl } from './systems/bomb.js'
 import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
+import { initPauseMenu, isGamePaused } from './systems/pause.js'
 
 // import  * as animateBombs from './entities/bombs.js'
 // taille du personnage
@@ -46,13 +47,17 @@ const fpsCounter = createFpsCounter()
 // on calcule le delta pour normaliser le déplacement du personage
 let lastTime = performance.now()
 
-function gameLoop(currentTime) {
-    const deltaTime = (currentTime - lastTime) / 1000 // en secondes
-    lastTime = currentTime
+// menu pause
+initPauseMenu()
 
-    move(bomberman, deltaTime)
-    EnnemyMove(ennemys, deltaTime)
-    fpsCounter.update()
+function gameLoop(currentTime) {
+    const deltaTime = (currentTime - lastTime) / 1000
+    lastTime = currentTime
+    if (!isGamePaused()) {
+        move(bomberman, deltaTime)
+        EnnemyMove(ennemys, deltaTime)
+        fpsCounter.update()
+    }
     requestAnimationFrame(gameLoop)
 }
 requestAnimationFrame(gameLoop)
