@@ -85,4 +85,3 @@ Ce projet contient une version légère du jeu Bomberman avec déplacement, pose
 - `docs/folders.md`
 - `docs/structure.md`
 - `docs/task.md`
-- `assets/.gitkeep`
