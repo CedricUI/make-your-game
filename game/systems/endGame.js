@@ -2,7 +2,8 @@ import { domElement } from '../domElements.js'
 import { restartBtn } from "../utils/buttons.js"
 
 
-export function endGame(){
+export function endGame(condition){
+
     const endgame = document.getElementById('endgame')
     if (!endgame){
 
@@ -16,7 +17,7 @@ export function endGame(){
         // div.setAttribute("aria-hidden", "true")
         const popEnd = `<div class="endgame-panel" role="document">
         <div class="endgame-kicker">Fin de la partie</div>
-        <h2 class="endgame-title">Game Over</h2>
+        <h2 class="endgame-title">${condition}</h2>
         <p class="endgame-message">Tu as perdu toutes tes vies. Veux-tu recommencer ?</p>
     
         <div class="endgame-stats">
@@ -32,6 +33,37 @@ export function endGame(){
             <span class="label">Temps</span>
             <span class="value">${timer}</span>
           </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Joueur</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Anthony</td>
+                  <td>1200</td>
+                </tr>
+                <tr>
+                  <td>Sarah</td>
+                  <td>980</td>
+                </tr>
+                <tr>
+                  <td>Lucas</td>
+                  <td>750</td>
+                </tr>
+                <tr>
+                  <td>Emma</td>
+                  <td>640</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+
         </div>
     
         <div class="endgame-actions">
@@ -51,3 +83,4 @@ export function endGame(){
 
     restartBtn("end-game-restart")
 }
+

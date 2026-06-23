@@ -1,5 +1,6 @@
 import { bricks } from '../world/bricks.js'
 import { addScore, loseLife } from '../rendering/scoreboard.js'
+import { endGame } from '../systems/endGame.js'
 
 export function BreakBricks(x, y, player, ennemy) {
     for (let i = bricks.length - 1; i >= 0; i--) {
@@ -65,5 +66,6 @@ function checkEnnemyHit(x, y, ennemy) {
 function killEnnemy(ennemy) {
     addScore(200)
     ennemy.element.remove()
+    endGame("Win")
     console.log("Ennemi éliminé !")
 }
