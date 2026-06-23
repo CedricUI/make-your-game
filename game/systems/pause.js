@@ -1,3 +1,5 @@
+import { restartBtn, resumeBtn } from '../utils/buttons.js'
+
 let isPaused = false
 
 export function isGamePaused() {
@@ -5,8 +7,6 @@ export function isGamePaused() {
 }
 
 export function initPauseMenu() {
-    const resumeButton = document.getElementById("pause-resume")
-    const restartButton = document.getElementById("pause-restart")
 
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -14,20 +14,14 @@ export function initPauseMenu() {
         }
     })
 
-    if (resumeButton) {
-        resumeButton.addEventListener("click", () => {
-            setPauseState(false)
-        })
-    }
+   resumeBtn()
 
-    if (restartButton) {
-        restartButton.addEventListener("click", () => {
-            window.location.reload()
-        })
-    }
+    restartBtn(0)
+
+    
 }
 
-function setPauseState(state) {
+export function setPauseState(state) {
     isPaused = state
     togglePauseMenu(state)
 }

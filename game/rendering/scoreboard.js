@@ -1,3 +1,5 @@
+import { endGame } from '../systems/endGame.js'
+
 // =======================
 // TESTS TEMPORAIRES
 // =======================
@@ -59,6 +61,11 @@ export function loseLife() {
         lives--;
         updateDisplay("lives", lives);
     }
+    if (lives === 0) {
+        updateDisplay("lives", 0)
+        endGame()
+    }
+
 }
 
 function winLife() {
