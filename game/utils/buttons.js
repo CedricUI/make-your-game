@@ -8,18 +8,16 @@ export function resumeBtn(){
         resumeButton.addEventListener("click", () => {
             setPauseState(false)
         })
-    }
-       
+    }  
 }
 
-export function restartBtn(number){
-    const restartButton = domElement.restartButton[number]
+export function restartBtn(name){
+    const restartButton = document.getElementById(name)
 
   if (restartButton) {
         restartButton.addEventListener("click", () => {
             window.location.reload()
         })
-    }
-       
+    } 
 }
   

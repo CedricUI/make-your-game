@@ -5,5 +5,4 @@ export const domElement = {
     player : document.getElementById("player"),
     ennemy : document.getElementById("ennemy"),
     resumeButton : document.getElementById("pause-resume"),
-    restartButton : document.getElementsByClassName("pause-restart")
 }

@@ -1,0 +1,153 @@
+/* End game overlay styles */
+:root{
+  --endgame-bg: rgba(0,0,0,0.72);
+  --panel-bg: #111;
+  --accent: #f4b400; /* bomberman yellow */
+  --muted: #cfcfcf;
+  --danger: #e74c3c;
+  --success: #27ae60;
+  --radius: 12px;
+  --panel-padding: 24px;
+  --max-width: 520px;
+}
+
+/* Fullscreen overlay that sits above the game */
+.endgame-overlay {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  background: var(--endgame-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.endgame-panel {
+  width: min(92%, var(--max-width));
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+  border-radius: var(--radius);
+  padding: var(--panel-padding);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  color: #fff;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.endgame-kicker {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.endgame-title {
+  font-size: 1.8rem;
+  margin: 8px 0 12px;
+  color: var(--accent);
+}
+
+.endgame-message {
+  font-size: 1rem;
+  color: #ddd;
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.endgame-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.endgame-stat {
+  background: rgba(255,255,255,0.03);
+  padding: 10px 14px;
+  border-radius: 10px;
+  min-width: 80px;
+}
+
+.endgame-stat .label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.endgame-stat .value {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Actions */
+.endgame-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.endgame-btn {
+  appearance: none;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.endgame-btn.primary {
+  background: linear-gradient(180deg, #ffd966, #f4b400);
+  color: #111;
+  box-shadow: 0 6px 18px rgba(244,180,0,0.18);
+}
+
+.endgame-btn.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.endgame-btn.destructive {
+  background: linear-gradient(180deg, #ff8a80, var(--danger));
+  color: #fff;
+}
+
+.endgame-btn:active { transform: translateY(1px) scale(0.996); }
+.endgame-btn:focus { outline: 3px solid rgba(244,180,0,0.18); outline-offset: 2px; }
+
+/* Specific style for the restart button generated in popEnd
+   The markup currently creates: <button id="end-game-restart">Rejouer</button>
+   We style it here so it looks like a primary button without changing JS. */
+#end-game-restart {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffd966, #f4b400);
+  color: #111;
+  box-shadow: 0 6px 18px rgba(244,180,0,0.18);
+  border: none;
+  cursor: pointer;
+}
+#end-game-restart:focus { outline: 3px solid rgba(244,180,0,0.18); outline-offset: 2px; }
+
+/* ensure secondary buttons created in popEnd keep the .endgame-btn.secondary styles */
+.endgame-actions .endgame-btn.secondary { min-width: 120px }
+
+/* Small screens adjustments */
+@media (max-width: 420px) {
+  .endgame-panel { padding: 18px; }
+  .endgame-title { font-size: 1.4rem; }
+  .endgame-actions { gap: 8px; }
+}
+
+/* Utility: hidden state */
+.endgame-overlay.hidden { display: none; }
+
+/* Simple fade-in animation */
+@keyframes endgame-fade-in { from { opacity: 0; transform: translateY(8px) scale(0.995) } to { opacity: 1; transform: none } }
+.endgame-panel { animation: endgame-fade-in 220ms cubic-bezier(.2,.9,.3,1); }

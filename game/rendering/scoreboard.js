@@ -64,6 +64,9 @@ export function loseLife() {
     if (lives === 0) {
         updateDisplay("lives", 0)
         endGame()
+    }else {
+        console.log("Vie négatif")
+        return
     }
 
 }

@@ -15,10 +15,7 @@ export function initPauseMenu() {
     })
 
    resumeBtn()
-
-    restartBtn(0)
-
-    
+   restartBtn("pause-restart") 
 }
 
 export function setPauseState(state) {
