@@ -63,6 +63,7 @@ function gameLoop(currentTime) {
         updateBombs(deltaTime, bomberman, ennemys)
         updateBombAnimations(deltaTime)
         fpsCounter.update()
+        
     }
     requestAnimationFrame(gameLoop)
 }

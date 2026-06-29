@@ -87,6 +87,7 @@ function winLife() {
 
 // Mettre à jour tout l'affichage
  function updateScoreboard() {
+    // udpdate récupère l'élément du dom qui as l'id "score"
     updateDisplay("score", score);
     updateDisplay("lives", lives);
     updateDisplay("bombs", bombs);
@@ -103,8 +104,10 @@ function winLife() {
 }
 
  function initScoreboard() {
+    // on récupère tout les élément lieé a la score bar dans l'html
     displays = getDisplays();
     
+    // on vérifie que tout a été bien récupérer
     if (!hasAllDisplays(displays)) {
         console.error("Scoreboard introuvable dans le DOM.");
         return;
