@@ -2,54 +2,59 @@ const frameWidth = 80
 const frameHeight = 80
 const totalFrames = 7
 const animationSpeed = 120
-
 let currentFrame = 0
 let currentRow = 2
 let isMoving = false
-let lastTime = 0
+let lastFrameTime = 0
 
 const directions = {
   ArrowUp: 0,
   ArrowRight: 1,
   ArrowDown: 2,
   ArrowLeft: 3,
-
 }
+
+// On garde la trace de toutes les touches de direction actuellement enfoncées
+const pressedKeys = new Set()
 
 function updatePlayerImage() {
   if (!player) return
   player.style.backgroundPosition = `-${currentFrame * frameWidth}px -${currentRow * frameHeight}px`
 }
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", function (event) {
   if (directions[event.key] === undefined) return
-
-  currentRow = directions[event.key]
+  pressedKeys.add(event.key)
+  currentRow = directions[event.key] // la touche la plus récemment pressée pilote l'animation
   isMoving = true
 })
 
-document.addEventListener("keyup", function(event) {
+document.addEventListener("keyup", function (event) {
   if (directions[event.key] === undefined) return
+  pressedKeys.delete(event.key)
 
-  isMoving = false
-  currentFrame = 0
-  updatePlayerImage()
+  if (pressedKeys.size === 0) {
+    // plus aucune touche de direction enfoncée : on arrête vraiment l'animation
+    isMoving = false
+    currentFrame = 0
+    updatePlayerImage()
+  } else {
+    // il reste une autre touche enfoncée : on bascule l'animation sur celle-ci
+    const remainingKey = Array.from(pressedKeys).pop()
+    currentRow = directions[remainingKey]
+  }
 })
 
-function animate(time) {
-  if (isMoving && time - lastTime > animationSpeed) {
+// Exportée pour être appelée depuis gameLoop avec le currentTime de la boucle principale
+export function animatePlayer(currentTime) {
+  if (isMoving && currentTime - lastFrameTime > animationSpeed) {
     currentFrame++
-
     if (currentFrame >= totalFrames) {
       currentFrame = 0
     }
-
     updatePlayerImage()
-    lastTime = time
+    lastFrameTime = currentTime
   }
-
-  requestAnimationFrame(animate)
 }
 
 updatePlayerImage()
-requestAnimationFrame(animate)

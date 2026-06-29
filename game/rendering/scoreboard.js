@@ -100,7 +100,7 @@ Timer
 
 let timerRunning = false;
 
-export function startTimer() {
+function startTimer() {
     timerRunning = true;
 }
 

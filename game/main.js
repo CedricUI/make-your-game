@@ -4,7 +4,9 @@ import { move } from './systems/movement.js'
 import { EnnemyMove } from './systems/ennemyMovement.js'
 import { Playground } from './world/playground.js'
 import * as scoreboard from './rendering/scoreboard.js'
-import * as moveBombermanAnimate from './rendering/moveBomberman.js'
+
+import { animatePlayer } from './rendering/moveBomberman.js'
+
 import { animateEnnemy } from './rendering/moveEnnemy.js'
 import * as wall from './world/wall.js'
 import * as bricks from './world/bricks.js'
@@ -13,13 +15,12 @@ import { updateBombAnimations } from './entities/bombs.js'
 import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
-import { startTimer, updateTimer } from './rendering/scoreboard.js'
+import { updateTimer } from './rendering/scoreboard.js'
 
 
 // importation de la scoreboard
 scoreboard
-// importation des animations
-moveBombermanAnimate
+
 // importation des murs et briques
 wall
 bricks
@@ -58,6 +59,7 @@ function gameLoop(currentTime) {
     lastTime = currentTime
     if (!isGamePaused()) {
         move(bomberman, deltaTime)
+        animatePlayer(currentTime)
         const prevX = ennemys.position.x
         const prevY = ennemys.position.y
         EnnemyMove(ennemys, deltaTime)
