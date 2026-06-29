@@ -1,3 +1,5 @@
+import { isGamePaused } from '../systems/pause.js'
+
 const frameWidth = 80
 const frameHeight = 80
 const totalFrames = 7
@@ -22,7 +24,15 @@ function updatePlayerImage() {
   player.style.backgroundPosition = `-${currentFrame * frameWidth}px -${currentRow * frameHeight}px`
 }
 
+export function resetPlayerAnimation() {
+  pressedKeys.clear()
+  isMoving = false
+  currentFrame = 0
+  updatePlayerImage()
+}
+
 document.addEventListener("keydown", function (event) {
+  if (isGamePaused()) return
   if (directions[event.key] === undefined) return
   pressedKeys.add(event.key)
   currentRow = directions[event.key] // la touche la plus récemment pressée pilote l'animation
@@ -30,6 +40,7 @@ document.addEventListener("keydown", function (event) {
 })
 
 document.addEventListener("keyup", function (event) {
+  if (isGamePaused()) return
   if (directions[event.key] === undefined) return
   pressedKeys.delete(event.key)
 
@@ -47,6 +58,11 @@ document.addEventListener("keyup", function (event) {
 
 // Exportée pour être appelée depuis gameLoop avec le currentTime de la boucle principale
 export function animatePlayer(currentTime) {
+  if (isGamePaused()) {
+    resetPlayerAnimation()
+    return
+  }
+
   if (isMoving && currentTime - lastFrameTime > animationSpeed) {
     currentFrame++
     if (currentFrame >= totalFrames) {

@@ -52,7 +52,7 @@ const fpsCounter = createFpsCounter()
 let lastTime = performance.now()
 
 // Menu pause
-initPauseMenu()
+initPauseMenu(bomberman)
 document.addEventListener("click", (event) => {
     const pauseMenu = document.getElementById("pause-menu")
 
