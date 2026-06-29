@@ -53,6 +53,15 @@ let lastTime = performance.now()
 
 // Menu pause
 initPauseMenu()
+document.addEventListener("click", (event) => {
+    const pauseMenu = document.getElementById("pause-menu")
+
+    if (isGamePaused()) return
+    if (player.contains(event.target)) return
+    if (pauseMenu && pauseMenu.contains(event.target)) return
+
+    player.focus()
+})
 
 function gameLoop(currentTime) {
     const deltaTime = (currentTime - lastTime) / 1000

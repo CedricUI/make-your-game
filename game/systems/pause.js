@@ -25,6 +25,8 @@ export function setPauseState(state) {
 
 function togglePauseMenu(state) {
     const menu = document.getElementById("pause-menu")
+    const player = document.getElementById("player")
+
     if (!menu) return
 
     if (state) {
@@ -33,5 +35,8 @@ function togglePauseMenu(state) {
     } else {
         menu.classList.add("hidden")
         menu.setAttribute("aria-hidden", "true")
+        if (player) {
+            player.focus()
+        }
     }
 }
