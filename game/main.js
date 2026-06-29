@@ -13,6 +13,8 @@ import { updateBombAnimations } from './entities/bombs.js'
 import { domElement } from './domElements.js'
 import { createFpsCounter } from './rendering/fpsCounter.js'
 import { initPauseMenu, isGamePaused } from './systems/pause.js'
+import { startTimer, updateTimer } from './rendering/scoreboard.js'
+
 
 // importation de la scoreboard
 scoreboard
@@ -62,8 +64,11 @@ function gameLoop(currentTime) {
         animateEnnemy(ennemys, currentTime, prevX, prevY)
         updateBombs(deltaTime, bomberman, ennemys)
         updateBombAnimations(deltaTime)
+
+        updateTimer(deltaTime);
+
         fpsCounter.update()
-        
+
     }
     requestAnimationFrame(gameLoop)
 }

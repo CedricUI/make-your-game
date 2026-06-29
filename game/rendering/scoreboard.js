@@ -77,12 +77,12 @@ function winLife() {
 }
 
 // Transformer les secondes en format 00:00
- function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    
+function formatTime(seconds) {
+    const totalSeconds = Math.floor(seconds);
+    const minutes = Math.floor(totalSeconds / 60);
+    const remainingSeconds = totalSeconds % 60;
     return String(minutes).padStart(2, "0") + ":" +
-    String(remainingSeconds).padStart(2, "0");
+        String(remainingSeconds).padStart(2, "0");
 }
 
 // Mettre à jour tout l'affichage
@@ -94,14 +94,22 @@ function winLife() {
     updateDisplay("timer", formatTime(time));
 }
 
- function startTimer() {
-    if (timerIntervalId !== null) return;
-    
-    timerIntervalId = setInterval( function () {
-        time++;
-        updateScoreboard();
-    }, 1000);
+/*
+Timer
+*/
+
+let timerRunning = false;
+
+export function startTimer() {
+    timerRunning = true;
 }
+
+export function updateTimer(deltaTime) {
+    if (!timerRunning) return;
+    time += deltaTime;
+    updateScoreboard();
+}
+
 
  function initScoreboard() {
     // on récupère tout les élément lieé a la score bar dans l'html
@@ -116,6 +124,12 @@ function winLife() {
     updateScoreboard();
     startTimer();
 }
+
+/*
+
+Init
+
+*/
 
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initScoreboard);
