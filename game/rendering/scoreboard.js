@@ -1,4 +1,5 @@
 import { endGame } from '../systems/endGame.js'
+import { domElement } from '../domElements.js'
 
 // =======================
 // TESTS TEMPORAIRES
@@ -29,6 +30,7 @@ let bombs = 1;
 let timerIntervalId = null;
 
 let displays = null;
+let hitBlinkTimeoutId = null;
 
  function getDisplays() {
     return {
@@ -49,6 +51,24 @@ let displays = null;
     displays[key].textContent = value;
 }
 
+function blinkPlayerOnHit() {
+    const player = domElement.player
+    if (!player) return
+
+    player.classList.remove("player-hit")
+    void player.offsetWidth
+    player.classList.add("player-hit")
+
+    if (hitBlinkTimeoutId !== null) {
+        clearTimeout(hitBlinkTimeoutId)
+    }
+
+    hitBlinkTimeoutId = setTimeout(() => {
+        player.classList.remove("player-hit")
+        hitBlinkTimeoutId = null
+    }, 1200)
+}
+
 // Ajouter des points
 export function addScore(points) {
     score += points;
@@ -60,6 +80,7 @@ export function loseLife() {
     if (lives > 0) {
         lives--;
         updateDisplay("lives", lives);
+        blinkPlayerOnHit()
     }
     if (lives === 0) {
         updateDisplay("lives", 0)
